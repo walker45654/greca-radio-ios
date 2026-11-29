@@ -493,6 +493,113 @@ var APP_DATA = {
         ]
       }
     ],
+    saturday: [
+      {
+        id: "after-dark-saturday-early",
+        time: "00:00 - 06:00",
+        startHour: 0,
+        startMin: 0,
+        endHour: 6,
+        endMin: 0,
+        title: "Greca After Dark",
+        presenter: "Εξειδικευμένο Πρόγραμμα • Ερωτικά & Λαϊκά",
+        tag: "AFTER DARK",
+        image: "assets/shows/greca after dark.jpg",
+        paragraphs: [
+          "Η νύχτα στον Greca 99,4 αποκτά τη δική της ξεχωριστή υπογραφή.",
+          "Κάθε βράδυ μετά τα μεσάνυχτα, η μουσική βαθαίνει: αυθεντικό λαϊκό συναίσθημα, διαχρονικές ερωτικές επιτυχίες και ξεχωριστά τραγούδια σε ένα εξειδικευμένο πρόγραμμα φτιαγμένο αποκλειστικά για τους ξενύχτηδες και τις διαδρομές της νύχτας.",
+          "Greca After Dark – το ραδιόφωνο της πόλης, αλλιώς."
+        ]
+      },
+      {
+        id: "city-saturday",
+        time: "06:00 - 22:00",
+        startHour: 6,
+        startMin: 0,
+        endHour: 22,
+        endMin: 0,
+        title: "Η Καλύτερη Μουσική Της Πόλης",
+        presenter: "Greca Non-Stop",
+        tag: "WEEKEND HITS",
+        image: "assets/shows/nyxta.jpg",
+        paragraphs: [
+          "Όλες οι No1 ελληνικές επιτυχίες, τα τραγούδια που αγαπάτε και οι μεγαλύτερες ραδιοφωνικές κυκλοφορίες, παίζουν εδώ.",
+          "Από το πρωί μέχρι το βράδυ, οι πιο αγαπημένοι καλλιτέχνες και τα No1 hits της ελληνικής δισκογραφίας.",
+          "Συντονιστείτε στον Greca 99,4 - Η καλύτερη μουσική της πόλης!"
+        ]
+      },
+      {
+        id: "greca-non-stop-mix",
+        time: "22:00 - 00:00",
+        startHour: 22,
+        startMin: 0,
+        endHour: 24,
+        endMin: 0,
+        title: "Greca Non Stop Mix",
+        presenter: "Greca 99,4 • DJ Non-Stop Mix",
+        tag: "NON STOP MIX",
+        image: "assets/shows/greca-non-stop-mix.jpg",
+        link: "https://greca994.gr/shows/greca-non-stop-mix/",
+        paragraphs: [
+          "🎧 Κάθε Σάββατο, από τις 22:00 έως τις 00:00, στον Greca 99,4 απολαύστε ένα δίωρο γεμάτο επιτυχίες και αγαπημένες μουσικές επιλογές!",
+          "Το απόλυτο non-stop party mix με τις μεγαλύτερες ελληνικές χορευτικές επιτυχίες, remixes και club anthems που απογειώνουν το Σαββατόβραδο.",
+          "Συντονιστείτε δυνατά στον Greca 99,4 - Το ραδιόφωνο που δίνει ρυθμό στο Σάββατό σας!"
+        ]
+      }
+    ],
+    sunday: [
+      {
+        id: "after-dark-sunday-early",
+        time: "00:00 - 06:00",
+        startHour: 0,
+        startMin: 0,
+        endHour: 6,
+        endMin: 0,
+        title: "Greca After Dark",
+        presenter: "Εξειδικευμένο Πρόγραμμα • Ερωτικά & Λαϊκά",
+        tag: "AFTER DARK",
+        image: "assets/shows/greca after dark.jpg",
+        paragraphs: [
+          "Η νύχτα στον Greca 99,4 αποκτά τη δική της ξεχωριστή υπογραφή.",
+          "Κάθε βράδυ μετά τα μεσάνυχτα, η μουσική βαθαίνει: αυθεντικό λαϊκό συναίσθημα, διαχρονικές ερωτικές επιτυχίες και ξεχωριστά τραγούδια σε ένα εξειδικευμένο πρόγραμμα φτιαγμένο αποκλειστικά για τους ξενύχτηδες και τις διαδρομές της νύχτας.",
+          "Greca After Dark – το ραδιόφωνο της πόλης, αλλιώς."
+        ]
+      },
+      {
+        id: "city-sunday",
+        time: "06:00 - 22:00",
+        startHour: 6,
+        startMin: 0,
+        endHour: 22,
+        endMin: 0,
+        title: "Η Καλύτερη Μουσική Της Πόλης",
+        presenter: "Greca Non-Stop",
+        tag: "WEEKEND HITS",
+        image: "assets/shows/nyxta.jpg",
+        paragraphs: [
+          "Όλες οι No1 ελληνικές επιτυχίες, τα τραγούδια που αγαπάτε και οι μεγαλύτερες ραδιοφωνικές κυκλοφορίες, παίζουν εδώ.",
+          "Από το πρωί μέχρι το βράδυ, οι πιο αγαπημένοι καλλιτέχνες και τα No1 hits της ελληνικής δισκογραφίας.",
+          "Συντονιστείτε στον Greca 99,4 - Η καλύτερη μουσική της πόλης!"
+        ]
+      },
+      {
+        id: "after-dark-sunday-late",
+        time: "22:00 - 00:00",
+        startHour: 22,
+        startMin: 0,
+        endHour: 24,
+        endMin: 0,
+        title: "Greca After Dark",
+        presenter: "Εξειδικευμένο Πρόγραμμα • Ερωτικά & Λαϊκά",
+        tag: "AFTER DARK",
+        image: "assets/shows/greca after dark.jpg",
+        paragraphs: [
+          "Η νύχτα στον Greca 99,4 αποκτά τη δική της ξεχωριστή υπογραφή.",
+          "Κάθε βράδυ μετά τα μεσάνυχτα, η μουσική βαθαίνει: αυθεντικό λαϊκό συναίσθημα, διαχρονικές ερωτικές επιτυχίες και ξεχωριστά τραγούδια σε ένα εξειδικευμένο πρόγραμμα φτιαγμένο αποκλειστικά για τους ξενύχτηδες και τις διαδρομές της νύχτας.",
+          "Greca After Dark – το ραδιόφωνο της πόλης, αλλιώς."
+        ]
+      }
+    ],
     weekend: [
       {
         id: "after-dark-weekend-early",

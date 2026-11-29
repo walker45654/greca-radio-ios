@@ -2864,7 +2864,16 @@ function initGrecaApp() {
 
     // 3. Select list: Weekdays (1-5: Δευτέρα - Παρασκευή) or Weekend (6, 0: Σάββατο - Κυριακή)
     const isWeekend = (selectedScheduleDay === 6 || selectedScheduleDay === 0);
-    const scheduleList = isWeekend ? (DATA.weeklySchedule.weekend || []) : (DATA.weeklySchedule.weekdays || []);
+    let scheduleList = [];
+    if (selectedScheduleDay === 6 && DATA.weeklySchedule.saturday) {
+      scheduleList = DATA.weeklySchedule.saturday;
+    } else if (selectedScheduleDay === 0 && DATA.weeklySchedule.sunday) {
+      scheduleList = DATA.weeklySchedule.sunday;
+    } else if (isWeekend) {
+      scheduleList = DATA.weeklySchedule.weekend || [];
+    } else {
+      scheduleList = DATA.weeklySchedule.weekdays || [];
+    }
 
     // 4. Calculate if selected day is TODAY and check which show is currently on air
     const now = new Date();
@@ -2936,7 +2945,16 @@ function initGrecaApp() {
     const now = new Date();
     const day = now.getDay();
     const isWeekend = (day === 6 || day === 0);
-    const scheduleList = isWeekend ? (DATA.weeklySchedule.weekend || []) : (DATA.weeklySchedule.weekdays || []);
+    let scheduleList = [];
+    if (day === 6 && DATA.weeklySchedule.saturday) {
+      scheduleList = DATA.weeklySchedule.saturday;
+    } else if (day === 0 && DATA.weeklySchedule.sunday) {
+      scheduleList = DATA.weeklySchedule.sunday;
+    } else if (isWeekend) {
+      scheduleList = DATA.weeklySchedule.weekend || [];
+    } else {
+      scheduleList = DATA.weeklySchedule.weekdays || [];
+    }
     const currentMins = now.getHours() * 60 + now.getMinutes();
 
     const currentShow = scheduleList.find(s => {
@@ -4492,3 +4510,140 @@ if (document.readyState === "loading") {
   initGrecaApp();
 }
 
+
+
+// ===================================================================
+// GRECA CHRISTMAS SNOWFALL ENGINE (Exact Match to Site Settings)
+// ===================================================================
+(function initGrecaSnowfall() {
+  function startSnow() {
+    var canvas = document.getElementById("grecaSnowCanvas");
+    if (!canvas) {
+      canvas = document.createElement("canvas");
+      canvas.id = "grecaSnowCanvas";
+      canvas.setAttribute("aria-hidden", "true");
+      document.body.appendChild(canvas);
+    }
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    // Respect reduced motion
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    var CHARS = ["❄", "❅", "❆"];
+    var COLOR = "#e0e0e0";
+    var width = window.innerWidth;
+    var height = window.innerHeight;
+    var flakes = [];
+    var animId = null;
+    var isPaused = false;
+    var gustOffset = 0;
+
+    function createFlakes() {
+      // Flakes on desktop: 100, Flakes on mobile (< 768px): 40
+      var count = width < 768 ? 40 : 100;
+      flakes = [];
+      for (var i = 0; i < count; i++) {
+        flakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: 10 + Math.random() * 17, // 10px - 27px
+          opacity: 0.65 + Math.random() * 0.30, // 0.65 - 0.95
+          char: CHARS[Math.floor(Math.random() * CHARS.length)],
+          speedY: 0.4 + Math.random() * 0.6, // slowest 0.4, fastest 1.0
+          swayStep: Math.random() * Math.PI * 2,
+          swaySpeed: 0.014 + Math.random() * 0.014,
+          swayAmp: 0.6 + Math.random() * 0.4, // sway 1
+          angle: Math.random() * Math.PI * 2,
+          spinSpeed: (0.006 + Math.random() * 0.01) * (Math.random() < 0.5 ? 1 : -1) // spin speed 1
+        });
+      }
+    }
+
+    function resize() {
+      var newWidth = window.innerWidth;
+      var newHeight = window.innerHeight;
+      var oldMobile = width < 768;
+      var newMobile = newWidth < 768;
+      width = newWidth;
+      height = newHeight;
+      canvas.width = width;
+      canvas.height = height;
+      if (flakes.length === 0 || oldMobile !== newMobile) {
+        createFlakes();
+      }
+    }
+
+    function updateAndDraw() {
+      if (isPaused) return;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Gusts: 0.5, Wind direction: 0
+      gustOffset += 0.01;
+      var currentGust = Math.sin(gustOffset) * 0.5;
+
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+
+        f.y += f.speedY;
+        f.swayStep += f.swaySpeed;
+        f.x += Math.sin(f.swayStep) * f.swayAmp + currentGust;
+        f.angle += f.spinSpeed;
+
+        if (f.y > height + 32) {
+          f.y = -32;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width + 32) {
+          f.x = -32;
+        } else if (f.x < -32) {
+          f.x = width + 32;
+        }
+
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.angle);
+        ctx.font = Math.round(f.size) + "px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
+        ctx.fillStyle = COLOR;
+        ctx.globalAlpha = f.opacity;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(f.char, 0, 0);
+        ctx.restore();
+      }
+
+      animId = requestAnimationFrame(updateAndDraw);
+    }
+
+    // Pause in background tabs / locked screen (0% CPU when hidden)
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        isPaused = true;
+        if (animId) {
+          cancelAnimationFrame(animId);
+          animId = null;
+        }
+      } else {
+        if (isPaused) {
+          isPaused = false;
+          animId = requestAnimationFrame(updateAndDraw);
+        }
+      }
+    });
+
+    window.addEventListener("resize", resize);
+    resize();
+    if (!document.hidden) {
+      animId = requestAnimationFrame(updateAndDraw);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startSnow);
+  } else {
+    startSnow();
+  }
+})();
