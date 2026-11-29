@@ -536,14 +536,12 @@ var APP_DATA = {
         endHour: 24,
         endMin: 0,
         title: "Greca Non Stop Mix",
-        presenter: "Greca 99,4 • DJ Non-Stop Mix",
+        presenter: "Greca 99,4",
         tag: "NON STOP MIX",
         image: "assets/shows/greca-non-stop-mix.jpg",
         link: "https://greca994.gr/shows/greca-non-stop-mix/",
         paragraphs: [
-          "🎧 Κάθε Σάββατο, από τις 22:00 έως τις 00:00, στον Greca 99,4 απολαύστε ένα δίωρο γεμάτο επιτυχίες και αγαπημένες μουσικές επιλογές!",
-          "Το απόλυτο non-stop party mix με τις μεγαλύτερες ελληνικές χορευτικές επιτυχίες, remixes και club anthems που απογειώνουν το Σαββατόβραδο.",
-          "Συντονιστείτε δυνατά στον Greca 99,4 - Το ραδιόφωνο που δίνει ρυθμό στο Σάββατό σας!"
+          "🎧 Κάθε Σάββατο, από τις 22:00 έως τις 00:00, στον Greca 99,4 απολαύστε ένα δίωρο γεμάτο επιτυχίες και αγαπημένες μουσικές επιλογές!"
         ]
       }
     ],
