@@ -2668,13 +2668,16 @@ function initGrecaApp() {
   function setupCarouselScrolling() {
     if (bubbleScrollLeftBtn && stationsBubbleRow) {
       bubbleScrollLeftBtn.addEventListener("click", () => {
-        stationsBubbleRow.scrollBy({ left: -160, behavior: 'smooth' });
+        const target = Math.max(0, stationsBubbleRow.scrollLeft - 140);
+        stationsBubbleRow.scrollTo({ left: target, behavior: 'smooth' });
       });
     }
 
     if (bubbleScrollRightBtn && stationsBubbleRow) {
       bubbleScrollRightBtn.addEventListener("click", () => {
-        stationsBubbleRow.scrollBy({ left: 160, behavior: 'smooth' });
+        const maxScroll = Math.max(0, stationsBubbleRow.scrollWidth - stationsBubbleRow.clientWidth);
+        const target = Math.min(maxScroll, stationsBubbleRow.scrollLeft + 140);
+        stationsBubbleRow.scrollTo({ left: target, behavior: 'smooth' });
       });
     }
 
